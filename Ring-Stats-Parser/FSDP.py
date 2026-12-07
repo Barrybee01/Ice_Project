@@ -17,6 +17,7 @@ import webbrowser
 from pathlib import Path
 import py3Dmol
 import homcloud.py3dmolhelper as py3dmolhelper
+import homcloud.interface as hc
 from ase.io import read, write
 
 def S_star(Q, deltas, sigma=0.05, chunk_size=2000):

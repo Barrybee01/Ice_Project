@@ -15,6 +15,9 @@ from matplotlib.colors import LogNorm
 from matplotlib.path import Path
 from matplotlib.patches import Polygon
 from FSDP import analyze_fsdp_from_h5
+import homcloud.interface as hc
+from Existing_Ring_Molecule_Viewer import prepare_existing_ring_viewers
+from Individual_Ring_Viewer import visualize_individual_rings
 
 COLUMNS = ["atom_count", "ring_size", "flatness", "roundness", "pair_type", "birth_scale", "death_scale"]
 
@@ -601,18 +604,29 @@ if __name__ == "__main__":
         n_q=500,
         include_three_membered=False,
         shape_binning="equal_width",
-        export_xyz_from_h5=True,
-        stable_threshold=0.01,
-        create_viewer=True,
-        open_viewer=True,
-        ring_color="green",
-        ring_radius=0.2,
-        atom_opacity=0.35,
-        atom_scale=0.3,
-        show_axes=True,
-        axis_length=5.0,
-        axis_radius=0.12,
-        viewer_width=1000,
-        viewer_height=750
+        export_xyz_from_h5=True,  # toggle on to do calculation
+        show=True
     )
+    
+    ring_results = prepare_existing_ring_viewers(
+    h5_path=h5_file,
+    folder=folder,
+    output_folder=output_folder,
+    selected_ring_files=["ring_0026797.xyz"], #make list of any rings you want to visualize
+    oh_cutoff=1.15,
+    match_tolerance=1e-3,
+    generate_html=True,
+    open_browser=True,
+    ring_color="green",
+    ring_radius=0.2,
+    atom_opacity=0.35,
+    atom_scale=0.3,
+    show_axes=True,
+    axis_length=5.0,
+    axis_radius=0.12,
+    viewer_width=1000,
+    viewer_height=750
+)
+
+
 
